@@ -135,8 +135,8 @@ export function SettingsView() {
                 useStore.setState({ rules })
                 s.rederive()
                 s.toast('ok', 'Rule databases updated')
-              } catch {
-                s.toast('error', 'Update failed')
+              } catch (e: any) {
+                s.toast('error', `Could not update the rule databases: ${e?.message ?? e}`)
               } finally {
                 setBusy('')
               }
