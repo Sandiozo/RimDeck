@@ -304,8 +304,16 @@ export const useStore = create<Store>((set, get) => {
       set({ app, active, saved: active, loading: null, ...derive(app, null, active) })
       api
         .getRules()
-        .then((rules) => set({ rules, ...derive(get().app, rules, get().active) }))
-        .catch((e) => get().toast('error', `Could not load community rules: ${e.message}`))
+        .then(
+          (rules) => {
+            try {
+              set({ rules, ...derive(get().app, rules, get().active) })
+            } catch (e: any) {
+              get().toast('error', `Could not check the mod list against the rules: ${e?.message ?? e}`)
+            }
+          },
+          (e) => get().toast('error', `Could not load community rules: ${e.message}`),
+        )
       api
         .getDownloads()
         .then((downloads) => set({ downloads }))

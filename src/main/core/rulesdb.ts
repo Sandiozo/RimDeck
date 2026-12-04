@@ -33,6 +33,34 @@ function replacementsOk(buf: Buffer) {
   }
 }
 
+// The file is edited by hand upstream: a few entries carry an id as a number or null (Apothecary's
+// oldPackageId is 1797397487). Ids become strings and version lists arrays; an entry naming no old mod
+// or no new Workshop page can't be acted on and is dropped.
+function cleanReplacements(rules: unknown): Replacement[] {
+  if (!Array.isArray(rules)) return []
+  const str = (v: unknown) => (typeof v === 'string' ? v.trim() : typeof v === 'number' && Number.isFinite(v) ? String(v) : '')
+  const list = (v: unknown) => (Array.isArray(v) ? v.map(str).filter(Boolean) : [])
+  const out: Replacement[] = []
+  for (const r of rules) {
+    if (!r || typeof r !== 'object') continue
+    const e = r as Record<string, unknown>
+    const c: Replacement = {
+      oldWorkshopId: str(e.oldWorkshopId),
+      oldName: str(e.oldName),
+      oldAuthor: str(e.oldAuthor),
+      oldPackageId: str(e.oldPackageId),
+      newWorkshopId: str(e.newWorkshopId),
+      newName: str(e.newName),
+      newAuthor: str(e.newAuthor),
+      newPackageId: str(e.newPackageId),
+      oldVersions: list(e.oldVersions),
+      newVersions: list(e.newVersions),
+    }
+    if ((c.oldPackageId || c.oldWorkshopId) && c.newWorkshopId) out.push(c)
+  }
+  return out
+}
+
 // A download replaces the cached copy only once it reads as a real rules file.
 async function fetchTo(url: string, file: string, ok: (buf: Buffer) => boolean): Promise<Buffer> {
   const res = await fetch(url, { signal: AbortSignal.timeout(15000) })
@@ -85,7 +113,7 @@ export async function loadRules(dbDir: string, force = false): Promise<RulesBund
   try {
     if (rp.buf) {
       const raw = rp.buf[0] === 0x1f ? gunzipSync(rp.buf) : rp.buf
-      replacements = JSON.parse(stripBom(raw.toString('utf8'))).rules ?? []
+      replacements = cleanReplacements(JSON.parse(stripBom(raw.toString('utf8'))).rules)
     }
   } catch {}
   return {
