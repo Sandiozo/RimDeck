@@ -1,3 +1,5 @@
+// First, so screenshot mode moves app data into the demo before anything below touches it.
+import './screenshotmode.ts'
 import { app, BrowserWindow, dialog, ipcMain, nativeImage, powerMonitor, protocol, shell } from 'electron'
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
@@ -485,7 +487,10 @@ function createWindow() {
     if (process.env.RD_SCREENSHOTS)
       void captureScreenshots(win!, process.env.RD_SCREENSHOTS).then(
         () => app.quit(),
-        () => app.quit(),
+        (e) => {
+          console.error(`Screenshots: ${e?.message ?? e}`)
+          app.exit(1)
+        },
       )
   })
   win.webContents.setWindowOpenHandler(({ url }) => {

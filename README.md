@@ -32,7 +32,7 @@ Auto-sort with explanations · live problem checks · texture and research analy
 
 | Fast | Explained sorting | Safe |
 |:--|:--|:--|
-| Scans 350+ mods in about a quarter of a second, without loading screens or refresh buttons. | Each auto-sort move shows the rule behind it. Nothing changes until you apply it. | RimDeck writes only `ModsConfig.xml` and the settings you edit, and backs them up first. Mod code is read, never run. |
+| Scans 350+ mods in about a quarter of a second, without loading screens or refresh buttons, and stays quick with a couple of thousand. | Each auto-sort move shows the rule behind it. Nothing changes until you apply it. | RimDeck writes only `ModsConfig.xml` and the settings you edit, and backs them up first. Mod code is read, never run. |
 
 ## Install
 
@@ -85,7 +85,8 @@ On first start, RimDeck finds RimWorld through Steam or imports your RimSort fol
 - **Profiles** — separate setups, each with its own game install (game version) and its own mods and load order; switch from the title bar.
 - **Saves** — see which mods a save used and load that list.
 - **Find a broken mod** — a binary search that halves the suspects on each launch.
-- **Bug reports** — describe a problem and RimDeck adds your setup and its recent errors; you read the whole report and send it yourself as a GitHub issue. Nothing is sent automatically.
+- **Large mod lists** — the lists draw only the rows on screen and mod files are read in the background, so a couple of thousand mods still scroll, filter and select without lag.
+- **Bug reports** — describe a problem and RimDeck adds your setup and its recent errors; you read the whole report and send it yourself as a GitHub issue. RimDeck keeps a local log of its own crashes and offers a report after one. Nothing is sent automatically.
 
 Full feature reference: [docs/FEATURES.md](docs/FEATURES.md).
 
@@ -94,7 +95,8 @@ Full feature reference: [docs/FEATURES.md](docs/FEATURES.md).
 ```bash
 npm install
 npm run dev        # run with hot reload
-npm run dist       # build the installer into release/
+npm run dist       # build the Windows installer into release/
+npm run dist:mac   # or dist:linux, on those systems
 ```
 
 ## Contributing

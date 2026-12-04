@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "dist": "electron-vite build && electron-builder --win --x64 --publish never",
     "release": "npm run dist && node scripts/release.mjs",
-    "screenshots": "electron-vite build && node -e \"process.env.RD_SCREENSHOTS='docs/screenshots';require('child_process').spawnSync(require('electron'),['.'],{stdio:'inherit',env:process.env})\"",
+    "screenshots": "electron-vite build && node scripts/demo-data.mjs --capture",
     "dist:mac": "electron-vite build && electron-builder --mac --publish never",
     "dist:linux": "electron-vite build && electron-builder --linux --publish never"
   },

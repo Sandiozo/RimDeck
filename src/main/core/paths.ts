@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import type { Paths } from '../../shared/types.ts'
+import { demoDir } from './demo.ts'
 import { exists } from './store.ts'
 import { rimsortDir } from './rimsort.ts'
 
@@ -20,6 +21,8 @@ function regQuery(key: string, value: string): Promise<string | null> {
 }
 
 export function defaultConfigDir() {
+  const demo = demoDir('RimWorld by Ludeon Studios', 'Config')
+  if (demo) return demo
   if (process.platform === 'win32')
     return join(homedir(), 'AppData', 'LocalLow', 'Ludeon Studios', 'RimWorld by Ludeon Studios', 'Config')
   if (process.platform === 'darwin')
@@ -28,6 +31,7 @@ export function defaultConfigDir() {
 }
 
 async function steamLibraries(): Promise<string[]> {
+  if (demoDir()) return []
   const roots: string[] = []
   const reg = (await regQuery('HKCU\\Software\\Valve\\Steam', 'SteamPath')) ??
     (await regQuery('HKLM\\SOFTWARE\\WOW6432Node\\Valve\\Steam', 'InstallPath'))

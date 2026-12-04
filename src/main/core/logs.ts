@@ -2,10 +2,13 @@ import { readFile, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import type { LogEntry, LogReport } from '../../shared/types.ts'
+import { demoDir } from './demo.ts'
 import { defaultConfigDir } from './paths.ts'
 
 // Where Unity writes Player.log on each platform; a custom -savedatafolder doesn't move it.
 function unityPlayerLog(): string {
+  const demo = demoDir('RimWorld by Ludeon Studios', 'Player.log')
+  if (demo) return demo
   const home = homedir()
   if (process.platform === 'win32') return join(home, 'AppData', 'LocalLow', 'Ludeon Studios', 'RimWorld by Ludeon Studios', 'Player.log')
   if (process.platform === 'darwin') return join(home, 'Library', 'Logs', 'Ludeon Studios', 'RimWorld by Ludeon Studios', 'Player.log')

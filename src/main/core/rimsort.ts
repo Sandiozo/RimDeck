@@ -2,9 +2,12 @@ import { readFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import type { ModMeta, RuleMap } from '../../shared/types.ts'
+import { demoDir } from './demo.ts'
 
 /** RimSort's data folder (its settings, rules and databases) on this platform. */
 export function rimsortDir() {
+  const demo = demoDir('RimSort')
+  if (demo) return demo
   if (process.platform === 'win32' && process.env.LOCALAPPDATA) return join(process.env.LOCALAPPDATA, 'RimSort')
   if (process.platform === 'darwin') return join(homedir(), 'Library', 'Application Support', 'RimSort')
   return join(homedir(), '.local', 'share', 'RimSort')

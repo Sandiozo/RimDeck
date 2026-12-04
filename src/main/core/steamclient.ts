@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
+import { demoDir } from './demo.ts'
 
 // Talking to the Steam client needs a process that Steam treats as RimWorld (app 294100) for a moment.
 // It runs in a short-lived helper so RimDeck itself never shows up as "playing", and so Steam deletes
@@ -40,6 +41,7 @@ function steamworksPath(): string {
 
 export async function steamWorkshop(action: 'unsubscribe' | 'subscribe', ids: string[], workDir: string): Promise<SteamJobResult> {
   if (!ids.length) return { ok: true, done: [], failed: [] }
+  if (demoDir()) return { ok: false, done: [], failed: [], error: 'Steam is not used in screenshot mode.' }
   await mkdir(workDir, { recursive: true })
   const script = join(workDir, 'steam-helper.cjs')
   await writeFile(script, HELPER, 'utf8')

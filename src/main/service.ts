@@ -1001,6 +1001,7 @@ export class Service {
   }
 
   async startGame(continueSave?: string): Promise<{ ok: boolean; message: string }> {
+    if (process.env.RD_SCREENSHOTS) return { ok: false, message: 'The game is not started in screenshot mode' }
     const p = this.settings.paths
     await this.recordPlay().catch(() => {})
     if (this.settings.backupSaveOnLaunch) await backupNewestSave(p.configDir, this.instFile('save-backups'))

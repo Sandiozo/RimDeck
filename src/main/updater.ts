@@ -32,7 +32,7 @@ function setState(patch: Partial<UpdateState>) {
 
 export function setupUpdater(send: (e: AppEvent) => void) {
   emit = send
-  if (!app.isPackaged) return
+  if (!app.isPackaged || process.env.RD_SCREENSHOTS) return
   autoUpdater.autoDownload = !manual
   autoUpdater.autoInstallOnAppQuit = !systemPackage
   autoUpdater.on('checking-for-update', () => setState({ phase: 'checking', error: undefined }))
